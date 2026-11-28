@@ -45,8 +45,10 @@ imported.
 **Front page.** Four cards: Women's Bible Study (new), Adult Sunday School Class, Young Adult
 Bible Study, Shalom Meals. `scripts/homepage-review.mjs` passes at both widths in both
 sessions (the first anonymous 390 pass caught the new image's derivative mid-generation and
-passed on the rerun). **1683 is a flyer with no body**, the Case for Christmas study
-(Wednesdays, 6:45 prayer, 7 PM lesson, led by Kerry Dull); not rebuilt.
+passed on the rerun). **1683 rebuilt from its flyer** by `scripts/announcements-content.php` (D7 1640, at the
+user's request, as before): the Case for Christmas cover cropped out at 527×653 from (17,5) as
+`mcc_theme/images/announcements/womens-bible-study-christmas.jpg`, media 3964, revision for
+the body. A `--update` of `mcc_announcement` puts the flyer back; re-run the script.
 
 **What a re-import does to this.** A plain `--group=mcc` import changes nothing. D7's 1621,
 1634 and 1635 no longer exist, so no import can bring 1677, 1679 or 1680 back.

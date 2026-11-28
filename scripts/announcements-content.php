@@ -3,7 +3,7 @@
 /**
  * @file
  * The announcements that came over from D7 with a flyer — five on 2026-10-01,
- * two more on 2026-10-24: each one's picture cropped out of the flyer, and the
+ * two more on 2026-10-24, one on 2026-11-28: each one's picture cropped out of the flyer, and the
  * flyer's text typed into the body.
  *
  * Run with:
@@ -101,6 +101,15 @@ $announcements = [
     'alt' => 'Light the Night: food, fun, fellowship, all for His glory. October 24th, 5:30–8:00, at Mechanicsburg Christian Church, 650 W. Horton Rd, Kirklin, IN. Trunk or treating, games, costume contests, pumpkin decorating, music and prizes.',
     'body' => '<p>Light the Night on Saturday, October 24. Trunk or Treat is from 5:30 to 6 PM in front of the Gathering Place. Join us in the Gathering Place shelter house for all of the fun activities.</p>'
       . '<p>Everyone is welcome to the community-wide event!</p>',
+  ],
+  // 2026-11-28 sync: the office's replacement for 1621, the same flyer shape.
+  1640 => [
+    'slug' => 'womens-bible-study-christmas',
+    'title' => "Women's Bible Study",
+    'media_name' => "Announcement — Women's Bible Study: The Case for Christmas",
+    'alt' => 'The Case for Christmas: Evidence for the Identity of Jesus, a four-session Bible study guide by Lee Strobel.',
+    'body' => '<p>In <em>The Case for Christmas Bible Study</em>, participants will dig into the true Christmas story to sort out the fact from the fiction and the hype from the holiness. This Bible study will help reflect on the gospel story of the birth of Jesus in a focused and group-oriented way that will change the way that the season is viewed.</p>'
+      . '<p><strong>Women\'s Bible Study meets Wednesdays at 6:45 for prayer and concerns. The lesson starts at 7 PM.</strong> Led by Kerry Dull.</p>',
   ],
 ];
 

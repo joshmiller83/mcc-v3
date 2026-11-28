@@ -44,7 +44,7 @@ body — and listed by the `mcc_announcements` view. See the "Announcements" sec
   `_mcc_theme_announcement_context()` rather than rendered through the link formatter, which
   would hand the component a second anchor.
 - **The ones that come over with a flyer are rebuilt by `scripts/announcements-content.php`**:
-  five on 2026-10-01, two more on 2026-10-24.
+  five on 2026-10-01, two more on 2026-10-24, one on 2026-11-28.
   D7's "image" was a 1275×1650 page of Word text with a picture in one corner, unreadable at card
   size, so the church asked for the picture cropped out and the words moved into the body. The
   crops ship in `mcc_theme/images/announcements/`; the script copies them into the files
