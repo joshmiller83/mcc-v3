@@ -7,7 +7,7 @@ _Part of the agent guidance indexed in [AGENTS.md](../../AGENTS.md). Read it bef
 | What | Where |
 | ---- | ----- |
 | Registrar for `mechanicsburgchristian.com` | **eNom** (Tucows), registered 2005-11-16, expires 2027-11-16, transfer-locked |
-| DNS hosting | eNom's own free DNS, `dns1`–`dns5.name-services.com`. Edited in the eNom account, not at Pantheon |
+| DNS hosting | **Cloudflare** (`koa`/`molly.ns.cloudflare.com`) since sometime between 2026-10-31 and 11-28, managed from the user's private `cloudflare-ops` repo. Before that, eNom's own DNS (`dns1`–`dns5.name-services.com`) |
 | `mechanicsburgchristian.com`, `www.` | the D7 site, `mcc-church.live` (apex is primary) |
 | `new.mechanicsburgchristian.com` | this rebuild, `mcc2026.live` (added 2026-10-31) |
 

@@ -84,14 +84,13 @@ first thing to read before re-running a migration.
 
 ## Open items
 
-- **mcc2026 still answers `504 Target in maintenance` everywhere.** The user moved it to Basic
-  on 2026-10-31, but the sandbox trial lock was still on nearly an hour later. Drush, SSH and
-  code deploys work regardless. The tip hand-off has landed on dev.
-- **`new.mechanicsburgchristian.com` waits on four DNS records at eNom**, then
-  `terminus domain:verify`. The records are in
+- **`new.mechanicsburgchristian.com` waits on its DNS records**, then `terminus domain:verify`.
+  The zone moved from eNom to **Cloudflare** between 10-31 and 11-28 (nameservers
+  `koa`/`molly.ns.cloudflare.com`), so the records go in through the user's `cloudflare-ops`
+  repo, which this Codespace's token cannot read. Values are in
   [the 2026-10-31 update](docs/agents/updates/2026-10-31-new-subdomain-live.md#left-open).
 - **Dev or live as the tip is undecided.** Docs and scripts still mean `mcc2026.dev`. Live is a
-  copy as of 2026-10-31.
+  copy of dev as of 2026-11-28; test and live both get dev's content by `env:clone-content`.
 - **Calendar choices left to the church** are listed in the 2026-10-24 `CONTENT_LOG.md` entry.
 
 ## Updates
@@ -99,6 +98,9 @@ first thing to read before re-running a migration.
 Newest first. Each is what one session changed and learned, with links to the rules it added.
 Read the latest one or two at the start of a session; older ones only when their topic comes up.
 
+- [2026-11-28](docs/agents/updates/2026-11-28-d7-sync-all-envs.md) — D7 sync (four events, one
+  teaser rebuilt, three retired) pushed to dev, test and live; the trial lock is gone; DNS is
+  now at Cloudflare.
 - [2026-11-01](docs/agents/updates/2026-11-01-cva-deprecation-patch.md) — the PHP 8.5
   `Cva::apply()` notice patched from Twig's unreleased fix; `patches.lock.json` relocked for
   project_browser 2.1.5's own patch.

@@ -21,8 +21,9 @@ still not the church's production site; the apex stays on the D7 site until laun
 `deploy` Quicksilver hook runs `drush deploy` after each promotion. While the web tier is locked
 it cannot run, so run `terminus drush mcc2026.live -- deploy -y` by hand, as for dev below.
 Promoting moves code only: content reaches live by `env:clone-content`, which overwrites live's
-database. Creating test and live on 2026-10-31 copied dev's database and files, and they have not
-been synced since.
+database. Creating test and live on 2026-10-31 copied dev's database and files. On 2026-11-28 both
+were backed up, promoted, and given dev's content with `terminus env:clone-content mcc2026.dev <env>
+--yes` (database and files, about two minutes each), then `drush deploy`.
 
 - **`drush/drush` belongs in `require`, not `require-dev`.** Integrated Composer builds test and
   live without dev packages. Drupal CMS ships drush in `require-dev`, so the first test and live
