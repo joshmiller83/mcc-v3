@@ -37,6 +37,12 @@ const RETIRE = [
   1554 => ['mcc_calendar_event', 1554, 'calendar_event', 'Youth Sunday School', 1553, 'deleted in D7 after youth Sunday School was folded into 1553'],
   // A homepage teaser; it was one of the five front-page cards.
   1673 => ['mcc_announcement', 1156, 'announcement', 'Highway 52 Youth Group', 8, 'its D7 homepage teaser was deleted'],
+  // 2026-11-28 sync: the office replaced the Women's Bible Study teaser with a
+  // new one (D7 1640, here 1683) and took down the two whose events had passed.
+  // Those two land on their 2026 calendar entries.
+  1677 => ['mcc_announcement', 1621, 'announcement', "Women's Bible Study", 1683, 'its D7 homepage teaser was replaced by D7 nid 1640'],
+  1679 => ['mcc_announcement', 1634, 'announcement', 'Ministry Fair', 1631, 'its D7 homepage teaser was deleted after the fair'],
+  1680 => ['mcc_announcement', 1635, 'announcement', 'Light the Night', 1549, 'its D7 homepage teaser was deleted after the event'],
 ];
 
 $storage = \Drupal::entityTypeManager()->getStorage('node');

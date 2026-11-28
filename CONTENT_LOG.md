@@ -13,6 +13,46 @@ Newest entries at the top. Each entry: what changed, why, and what a re-import w
 
 ---
 
+## 2026-11-28 — D7 re-synced into `db`: four calendar items, one teaser in, three teasers retired
+
+**Cutoffs.** Read from `db`: the last import was the 10-24 one. **Next sync's cutoffs: D7 edits
+after 2026-11-10 21:34:30 UTC** (the newest change in today's copy; dump completed 20:09:35),
+**edits here after 2026-11-28 20:10:44 UTC** (this import).
+
+**Refresh.** Snapshot `pre-sync-2026-11-28`. `mcc2026.dev`, `mcc2026.live` and the local `db`
+all read 1012 nodes, newest 1682, last change 2026-10-24 14:45:58, so nothing had been edited
+on either Pantheon environment and the tip was not re-pulled. `mcc-church.live` dumped into
+`legacy` (1,025 nodes); the 10-24 copy is kept as `.ddev/.downloads/legacy-2026-10-24.sql.gz`.
+Only D7's `home_teasers/` was rsynced, for the one new file (fid 1797).
+
+**Edited in D7 since the last import:** no existing node. New: 1636 IDES Rep Preaches
+(11-15), 1637 Gary Baker HRCA Preaching (2027-04-25), 1638 and 1639 MCC serves at Shalom
+(12-08, 11-10) — calendar; 1640 Women's Bible Study — homepage teaser. **Deleted:** teasers
+1621 Women's Bible Study (replaced by 1640), 1634 Ministry Fair, 1635 Light the Night. D7's
+count went 1,023 → 1,025 with five added, so those three are all.
+
+**Import.** `migrate:import --group=mcc`, no `--update` (nothing D7 edited was already here).
+Created: 1 file, 1 image media, 1 document media, 1 announcement (1683 ← D7 1640), 4 calendar
+events (1684–1687 ← D7 1636–1639), 4 redirects. Zero errors. No new duplicates.
+
+**Retired** by `scripts/retire-d7-deleted.php` (three rows added): 1677 Women's Bible Study,
+`/announcements/womens-bible-study` → 1683; 1679 Ministry Fair, `/announcements/ministry-fair`
+→ 1631 (its 2026 calendar entry); 1680 Light the Night, `/announcements/light-night` → 1549.
+The rebuilt flyer content on 1677, 1679 and 1680 stays in their revisions. The new 1683 has the
+alias `/announcements/womens-bible-study-0`, because the old alias was still taken when it was
+imported.
+
+**Front page.** Four cards: Women's Bible Study (new), Adult Sunday School Class, Young Adult
+Bible Study, Shalom Meals. `scripts/homepage-review.mjs` passes at both widths in both
+sessions (the first anonymous 390 pass caught the new image's derivative mid-generation and
+passed on the rerun). **1683 is a flyer with no body**, the Case for Christmas study
+(Wednesdays, 6:45 prayer, 7 PM lesson, led by Kerry Dull); not rebuilt.
+
+**What a re-import does to this.** A plain `--group=mcc` import changes nothing. D7's 1621,
+1634 and 1635 no longer exist, so no import can bring 1677, 1679 or 1680 back.
+
+---
+
 ## 2026-10-31 — Tip hand-off landed; mcc2026 test and live created
 
 **Database replaced on `mcc2026.dev`** with `db-post-flyers-2026-10-24.sql.gz`, so the tip now
