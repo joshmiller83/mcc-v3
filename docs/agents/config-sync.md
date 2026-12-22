@@ -27,7 +27,7 @@ directions are handled now, so neither should require remembering to do it by ha
     versus something that shouldn't be sitting in that environment's database at all.
 - **`main` → tip (ascending), automatic:** a Pantheon Quicksilver hook in `pantheon.yml`
   (`workflows.sync_code` and `workflows.deploy`) runs
-  `private/scripts/quicksilver/config-import.php`, which is `drush deploy -y` — `updatedb`,
+  `web/private/scripts/quicksilver/config-import.php`, which is `drush deploy -y` — `updatedb`,
   then `config:import`, then `deploy:hook`, then `cache:rebuild`, in that order — server-side
   after every code sync (push to `main`, today) and every environment promotion (dev→test,
   test→live, once that starts happening). There's no manual `drush updatedb` or `drush cim`

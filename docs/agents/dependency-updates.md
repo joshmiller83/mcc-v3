@@ -37,20 +37,17 @@ repeat next time:
   Merging deletes folders, which `config:import` carries on its own: tested from a pre-merge
   snapshot, import alone gave the same 23. The Doctor is core's console runner
   (`vendor/bin/dr`), not drush; `ddev drush canvas:doctor` says "no commands defined".
-  Seven findings it reports are known and inert: see the 2026-10-24 update.
+  Since 2026-12-22 it reports a clean bill of health, so any finding is new.
 - **A contrib update hook can skip this site and leave "Mismatched entity and/or field
   definitions" on the status report.** trash 3.1.0's hooks only touch a `deleted` field whose
   installed definition names `trash` as its provider; node's here says `node`, so both hooks
   walked past it. The fix is a `hook_update_N` in `mcc_core` (`mcc_core_update_11101`) that
   installs the current definition — it deploys through `drush deploy` to every environment —
   never a one-off `php:eval`, which leaves the tip mismatched.
-- **"Update readiness checks" is about `cweagans/composer-patches`, and no version of it
-  clears the error on its own.** Package Manager trusts a fixed list of plugins
-  (`ComposerPluginsValidator`), composer-patches is not on it at any version, so it has to be
-  named in `package_manager.settings: additional_trusted_composer_plugins` — config, exported
-  and committed on 2026-10-01. Its own validator then wants the plugin as a root dependency
-  with `extra.composer-exit-on-patch-failure: true` in `composer.json`. Both are in place; if
-  the error comes back, those two are what to check first.
+- **Automatic Updates and Package Manager are uninstalled on purpose (2026-12-22).** Pantheon's
+  code is read-only, so they could only report "Update readiness checks: The file system is not
+  writable" as an error. Updates go through Composer and git. If a Drupal CMS update turns them
+  back on, uninstall them again.
 - **Patches go through composer-patches 2.x now, and `patches.lock.json` is part of the
   repo.** Patches still live under `extra.patches`, but 2.x applies them from the lock: after
   adding, removing or editing a patch run `composer patches-relock`, then `composer install`,
@@ -92,17 +89,23 @@ repeat next time:
   Drupal logs `E_DEPRECATED` at debug severity (7), so a `severity <= 4` watchdog filter hides
   them, while local development's verbose error display prints them on the page — they look
   like errors in a page sweep and aren't. Don't patch core for them; recheck after each update.
-- **`twig/html-extra`'s copy of the notice, from `Cva::apply()`, is patched until Twig ships
-  the fix. Drop the patch when that release lands.** It printed three times at the top of the
-  front page, where the contrib theme components pass a null variant to `html_cva()`. Twig
-  fixed it upstream on 2026-10-24 (twigphp/html-extra `2c3f36a`), after 3.29.0, and as of
-  2026-11-01 no release had it. `patches/local/twig-html-extra-cva-null-offset.patch` is that
-  commit's one-line `Cva.php` hunk; the commit's test file isn't in the dist package. Once a
-  3.x release past 3.29.0 contains `?? ''` or `toVariantName()` in `apply()`, remove the
-  patch from `extra.patches`, relock, and delete the file, in the same commit as the update.
-  Upstream has already rewritten that line (`toVariantName()`), so on a release with the fix
-  the patch no longer applies, and with `composer-exit-on-patch-failure` on, that stops
-  `composer update` locally and the Pantheon build.
+- **Rehearse the deploy before pushing: restore the pre-update snapshot and run `ddev drush
+  deploy -y`.** That is what Pantheon's hook runs, against the same database. On 2026-12-22 it
+  caught two failures the step-by-step update did not leave behind: Mercury 1.0.6's post-update
+  uninstalls `cva`, which `caresphere_theme` still required, so `updatedb` aborted; and Canvas
+  refused a config import that deleted components still in use. The first is
+  `patches/local/caresphere_theme-drop-cva-dependency.patch` (core 11.4+ has `html_cva()`); drop
+  it when a caresphere_theme release no longer lists `cva:cva`. The second is
+  `mcc_core.post_update.php`, because `updatedb` runs before the import.
+- **Compare the rendered pages with the old code, not just the page checks.** Core 11.5 loaded
+  `caresphere_theme/global` after `mcc_theme/global-styling`, so every heading fell back to the
+  base theme's font, and `homepage-review` and `calendar-compare` both passed. A theme library
+  that overrides another must declare it under `dependencies`; ours now does. Push the synced
+  database to dev first, then run `scripts/visual-diff.mjs` while dev still has the old code.
+- **Removing a patch means relocking before `composer update`.** composer-patches reads
+  `patches.lock.json`, so with the file deleted and the lock stale the update stopped at 99% with
+  `patches/local/… could not be downloaded`. `composer patches-relock`, then `composer install`,
+  finished it.
 - **Lint contrib and custom code with the new PHP before switching to it.** Every PHP version
   is installed in the ddev image, so `php8.5 -l` over `web/modules`, `web/themes` and
   `web/profiles` finds compile-time deprecations (non-canonical casts, implicit nullable

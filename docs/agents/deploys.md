@@ -88,6 +88,15 @@ dependency tree. Check step 1 first since it fails fast; only move to step 2 onc
   `PluginNotFoundException` because Drupal's plugin discovery cache in the database is stale
   from before the new code landed — this isn't a build failure, just a cache that needs an
   explicit kick.
+- **The hook's script lives in `web/private/`, and a "succeeded" hook may not have run: read its
+  log.** With `web_docroot: true` Pantheon resolves `pantheon.yml`'s `private/scripts/…` under
+  `web/`. The script sat at the repo root until 2026-12-22, so the hook logged `Error:
+  private/scripts/quicksilver/config-import.php is not a valid path.` while its operation read
+  "succeeded" after 3 seconds, and dev kept its old database. Check with `terminus
+  workflow:info:logs mcc2026 --id=<Sync code id>`, then `updatedb:status` and `config:status`.
+- **`drush deploy` can run out of memory on Pantheon when the import uninstalls modules; run it
+  again.** On 2026-12-22 the first run hit the 256 MB limit after uninstalling three, and the
+  second finished with nothing pending.
 - **After a burst of pushes, check that the *newest* "Sync code" succeeded, not just one of
   them.** On 2026-10-24 four commits went up a few minutes apart. The sync for the last one
   started at 15:00:45 while the previous one was still building (it finished at 15:01:27), and

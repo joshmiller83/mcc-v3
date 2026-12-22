@@ -23,6 +23,8 @@ re-import re-applies the flat `/[node:title]` pattern and undoes the slugs:
   redirects should land on, for a node retired in favour of another one.
 - `scripts/calendar-dedupe-womens-bible-study.php` — unpublishes the tip-created
   duplicate of the Women's Bible Study series in favour of the D7 import.
+- `scripts/calendar-service-dates.php` — Sunday services through 2027 and the yearly Christmas
+  Eve service; the user's 2026-12-22 choices over D7's. Re-run after an `--update` of either.
 - `scripts/retire-d7-deleted.php` — unpublishes the nodes whose D7 source the office
   deleted, each declared with where its old URL should 301 to.
 

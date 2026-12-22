@@ -98,6 +98,8 @@ first thing to read before re-running a migration.
 Newest first. Each is what one session changed and learned, with links to the rules it added.
 Read the latest one or two at the start of a session; older ones only when their topic comes up.
 
+- [2026-12-22](docs/agents/updates/2026-12-22-sync-core-11-5-status.md) — D7 sync; core 11.5.1
+  and all contrib updates; status report down to no errors; the deploy hook's path fixed.
 - [2026-11-28](docs/agents/updates/2026-11-28-d7-sync-all-envs.md) — D7 sync (four events, one
   teaser rebuilt, three retired) pushed to dev, test and live; the trial lock is gone; DNS is
   now at Cloudflare.
