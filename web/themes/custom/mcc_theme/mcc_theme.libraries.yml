@@ -14,3 +14,7 @@ global-styling:
       css/mcc-ministry-detail.css: {}
       css/mcc-announcement-detail.css: {}
       css/mcc-landing-bands.css: {}
+  # Base theme first: these files override its tokens and rules. Core 11.5 no
+  # longer guarantees that order for libraries that do not declare it.
+  dependencies:
+    - caresphere_theme/global

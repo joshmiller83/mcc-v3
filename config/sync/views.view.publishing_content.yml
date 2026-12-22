@@ -4,8 +4,11 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.node.teaser
+    - workflows.workflow.basic_editorial
   module:
+    - content_moderation
     - node
+    - smart_date
     - user
 _core:
   default_config_hash: LUNnSaTno5X8QfSzkvl2ay-gZovF3xbonqimIIg2bao
@@ -818,7 +821,8 @@ display:
         - url.query_args
         - 'user.node_grants:view'
         - user.permissions
-      tags: {  }
+      tags:
+        - 'config:workflow_list'
   block_drafts:
     id: block_drafts
     display_title: 'My drafts Block'
@@ -1222,7 +1226,8 @@ display:
         - user
         - 'user.node_grants:view'
         - user.permissions
-      tags: {  }
+      tags:
+        - 'config:workflow_list'
   block_scheduled:
     id: block_scheduled
     display_title: 'Scheduled Block'
@@ -1579,6 +1584,8 @@ display:
             min_placeholder: ''
             max_placeholder: ''
             placeholder: ''
+            min_label: Min
+            max_label: Max
           is_grouped: false
           group_info:
             label: ''
@@ -1626,6 +1633,8 @@ display:
             min_placeholder: ''
             max_placeholder: ''
             placeholder: ''
+            min_label: Min
+            max_label: Max
           is_grouped: false
           group_info:
             label: ''

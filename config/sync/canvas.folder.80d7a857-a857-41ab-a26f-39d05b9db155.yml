@@ -4,7 +4,6 @@ status: true
 dependencies:
   config:
     - canvas.component.block.navigation_link
-    - canvas.component.block.navigation_shortcuts
     - canvas.component.block.navigation_user
     - canvas.component.sdc.caresphere_theme.tabs
 _core:
@@ -14,6 +13,5 @@ configEntityTypeId: component
 weight: 0
 items:
   - block.navigation_link
-  - block.navigation_shortcuts
   - block.navigation_user
   - sdc.caresphere_theme.tabs

@@ -4,14 +4,11 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.node.teaser
-    - field.storage.node.field_ministry_group
-    - field.storage.node.field_weight
     - node.type.ministry
     - node.type.missions
     - taxonomy.vocabulary.mcc_ministry_groups
   module:
     - node
-    - taxonomy
     - user
 id: mcc_ministries
 label: 'MCC Ministries'
@@ -185,7 +182,6 @@ display:
     cache_metadata:
       max-age: -1
       contexts:
-        - 'languages:language_content'
         - 'languages:language_interface'
         - url
         - 'user.node_grants:view'
@@ -202,7 +198,6 @@ display:
     cache_metadata:
       max-age: -1
       contexts:
-        - 'languages:language_content'
         - 'languages:language_interface'
         - url
         - 'user.node_grants:view'

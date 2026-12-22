@@ -12,7 +12,6 @@ dependencies:
     - field.field.node.calendar_event.field_mission_category
     - field.field.node.calendar_event.field_related_ministry
     - node.type.calendar_event
-    - workflows.workflow.basic_editorial
   module:
     - content_moderation
     - media_library

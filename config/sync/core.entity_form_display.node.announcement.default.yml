@@ -8,10 +8,11 @@ dependencies:
     - field.field.node.announcement.field_link
     - node.type.announcement
   module:
+    - content_moderation
     - link
     - media_library
     - path
-    - text
+    - text_with_summary
 id: node.announcement.default
 targetEntityType: node
 bundle: announcement

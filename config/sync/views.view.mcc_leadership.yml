@@ -5,8 +5,8 @@ dependencies:
   config:
     - core.entity_view_mode.node.featured
     - core.entity_view_mode.node.teaser
-    - field.storage.node.field_ministry_structure
     - node.type.bio
+    - taxonomy.vocabulary.mcc_leadership_structure
   module:
     - node
     - user

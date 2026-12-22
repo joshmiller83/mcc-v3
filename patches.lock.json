@@ -1,5 +1,5 @@
 {
-    "_hash": "a48148a9466775a003f28b06040faf7ee80dd664c36faf2adb1941711f744659",
+    "_hash": "46316ca2e5adb0facca058b33824830c6f2602129379a3e7aefeeb3afdaac111",
     "patches": {
         "drupal/caresphere_theme": [
             {
@@ -11,39 +11,15 @@
                 "extra": {
                     "provenance": "root"
                 }
-            }
-        ],
-        "twig/html-extra": [
+            },
             {
-                "package": "twig/html-extra",
-                "description": "PHP 8.5 null array offset in Cva::apply() (upstream 2c3f36a, drop once released past 3.29.0)",
-                "url": "patches/local/twig-html-extra-cva-null-offset.patch",
-                "sha256": "f43d4b45f7538990f83bac8f141d233826f19a07169ba775621c7be390f1068e",
+                "package": "drupal/caresphere_theme",
+                "description": "Drop the cva module dependency (core 11.4+ provides html_cva; Mercury 1.0.6 uninstalls it)",
+                "url": "patches/local/caresphere_theme-drop-cva-dependency.patch",
+                "sha256": "5f362ae3574a8a331177a2590e6e593254c099e86a752074b4fdf61998375567",
                 "depth": 1,
                 "extra": {
                     "provenance": "root"
-                }
-            }
-        ],
-        "drupal/project_browser": [
-            {
-                "package": "drupal/project_browser",
-                "description": "#3622921 Implement getModulesToInstall in TestModuleInstaller",
-                "url": "https://git.drupalcode.org/issue/project_browser-3622921/-/commit/9afcce0676ca61ca1514a14b6d882cbd081c0045.diff",
-                "sha256": "56fb6668c88cf2d6dc81d91a2cc85d0dae112d5d83053230fe18402674cfdf8a",
-                "depth": 1,
-                "extra": {
-                    "provenance": "dependency:drupal/project_browser"
-                }
-            },
-            {
-                "package": "drupal/project_browser",
-                "description": "#3631657 Implement getModulesToUninstall in TestModuleInstaller",
-                "url": "https://git.drupalcode.org/issue/project_browser-3631657/-/commit/1c06d55c8c1ec8983d2ddd74542dee125102a378.diff",
-                "sha256": "7873a261e4fe23fdc0cf9ba18fef2a9fe178916ddc449698445fa23994fe8730",
-                "depth": 1,
-                "extra": {
-                    "provenance": "dependency:drupal/project_browser"
                 }
             }
         ]

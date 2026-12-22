@@ -6,9 +6,6 @@ dependencies:
     - canvas.component.block.system_branding_block
     - canvas.component.block.system_menu_block.footer-connect
     - canvas.component.block.system_menu_block.footer-organization
-    - canvas.component.block.system_menu_block.footer-programs
-    - canvas.component.block.system_menu_block.footer-resources
-    - canvas.component.block.system_menu_block.footer-support
     - canvas.component.block.webform_block
     - canvas.component.sdc.caresphere_theme.section
     - canvas.component.sdc.caresphere_theme.section-grid
@@ -115,43 +112,7 @@ component_tree:
       level: 1
       depth: null
       expand_all_items: false
-  '0:content:1:slot_1:2:8e14cdb8-0a26-4fe8-8905-c949c47a65e5':
-    parent_uuid: c36f6730-224a-4926-9b24-54303b94b5c6
-    slot: slot_1
-    uuid: 8e14cdb8-0a26-4fe8-8905-c949c47a65e5
-    component_id: block.system_menu_block.footer-programs
-    component_version: 7922d0192b367d33
-    inputs:
-      label: 'Footer Programs'
-      label_display: '0'
-      level: 1
-      depth: null
-      expand_all_items: false
-  '0:content:1:slot_1:3:d7e5872c-2937-4c7c-b36f-595470926288':
-    parent_uuid: c36f6730-224a-4926-9b24-54303b94b5c6
-    slot: slot_1
-    uuid: d7e5872c-2937-4c7c-b36f-595470926288
-    component_id: block.system_menu_block.footer-resources
-    component_version: f6d9e52072d258b7
-    inputs:
-      label: 'Footer Resources'
-      label_display: '0'
-      level: 1
-      depth: null
-      expand_all_items: false
-  '0:content:1:slot_1:4:ce6fb617-e329-4539-92b0-e43526883acd':
-    parent_uuid: c36f6730-224a-4926-9b24-54303b94b5c6
-    slot: slot_1
-    uuid: ce6fb617-e329-4539-92b0-e43526883acd
-    component_id: block.system_menu_block.footer-support
-    component_version: 56007a8642618383
-    inputs:
-      label: 'Footer Support'
-      label_display: '0'
-      level: 1
-      depth: null
-      expand_all_items: false
-  '0:content:1:slot_1:5:0bf26c9e-b135-40f3-af47-8d031a24496f':
+  '0:content:1:slot_1:2:0bf26c9e-b135-40f3-af47-8d031a24496f':
     parent_uuid: c36f6730-224a-4926-9b24-54303b94b5c6
     slot: slot_1
     uuid: 0bf26c9e-b135-40f3-af47-8d031a24496f
@@ -163,7 +124,7 @@ component_tree:
       level: 1
       depth: null
       expand_all_items: false
-  '0:content:1:slot_1:6:8a9cc5d3-bbc6-44c1-93c3-3f0248da33d3':
+  '0:content:1:slot_1:3:8a9cc5d3-bbc6-44c1-93c3-3f0248da33d3':
     parent_uuid: c36f6730-224a-4926-9b24-54303b94b5c6
     slot: slot_1
     uuid: 8a9cc5d3-bbc6-44c1-93c3-3f0248da33d3

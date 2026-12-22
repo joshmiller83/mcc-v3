@@ -13,13 +13,12 @@ dependencies:
     - field.field.node.bio.field_role
     - field.field.node.bio.field_topics
     - node.type.bio
-    - workflows.workflow.basic_editorial
   module:
     - content_moderation
     - media_library
     - path
     - telephone
-    - text
+    - text_with_summary
 id: node.bio.default
 targetEntityType: node
 bundle: bio

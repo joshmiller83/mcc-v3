@@ -1,0 +1,10 @@
+--- a/caresphere_theme.info.yml
++++ b/caresphere_theme.info.yml
+@@ -12,7 +12,6 @@
+   content: Content
+   footer: Footer
+ dependencies:
+-  - 'cva:cva'
+   - drupal:block_content
+   - drupal:link
+ 

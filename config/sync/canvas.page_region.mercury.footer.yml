@@ -3,7 +3,6 @@ langcode: en
 status: true
 dependencies:
   config:
-    - canvas.component.block.system_menu_block.footer
     - canvas.component.sdc.mercury.footer
     - canvas.component.sdc.mercury.text
     - filter.format.full_html
@@ -24,18 +23,6 @@ component_tree:
     component_version: d696cea1796b650e
     inputs:
       align: true
-  '0:footer_utility_first:0:c792f1a5-fd27-40de-8d91-12b2ced91e61':
-    parent_uuid: bd25d2aa-d623-479e-86c7-89ecffdd3dfa
-    slot: footer_utility_first
-    uuid: c792f1a5-fd27-40de-8d91-12b2ced91e61
-    component_id: block.system_menu_block.footer
-    component_version: 68bdb40e1ac48125
-    inputs:
-      label: Footer
-      label_display: '0'
-      level: 1
-      depth: null
-      expand_all_items: false
   '0:footer_utility_last:0:bbe2cc68-d018-4e8c-8c6e-4171df3c15aa':
     parent_uuid: bd25d2aa-d623-479e-86c7-89ecffdd3dfa
     slot: footer_utility_last
