@@ -20,7 +20,7 @@
  * Idempotent, and it aborts without changing anything unless every node is what
  * it expects: the right bundle and title, the import of the D7 nid named here,
  * and a published survivor. On an environment whose database predates the
- * 2026-10-24 sync, 1673 does not exist and nothing is done.
+ * newest sync below, some nodes do not exist and nothing is done.
  */
 
 use Drupal\pathauto\PathautoState;
@@ -38,11 +38,17 @@ const RETIRE = [
   // A homepage teaser; it was one of the five front-page cards.
   1673 => ['mcc_announcement', 1156, 'announcement', 'Highway 52 Youth Group', 8, 'its D7 homepage teaser was deleted'],
   // 2026-11-28 sync: the office replaced the Women's Bible Study teaser with a
-  // new one (D7 1640, here 1683) and took down the two whose events had passed.
+  // new one (D7 1640, here 1683, itself retired below) and took down the two whose events had passed.
   // Those two land on their 2026 calendar entries.
-  1677 => ['mcc_announcement', 1621, 'announcement', "Women's Bible Study", 1683, 'its D7 homepage teaser was replaced by D7 nid 1640'],
+  1677 => ['mcc_announcement', 1621, 'announcement', "Women's Bible Study", 1625, 'its D7 homepage teaser was replaced by D7 nid 1640'],
   1679 => ['mcc_announcement', 1634, 'announcement', 'Ministry Fair', 1631, 'its D7 homepage teaser was deleted after the fair'],
   1680 => ['mcc_announcement', 1635, 'announcement', 'Light the Night', 1549, 'its D7 homepage teaser was deleted after the event'],
+  // 2026-12-22 sync: the Case for Christmas study is over, and the office replaced
+  // the old Candlelight Service entry with a new one (D7 1645, here 1691). D7 also
+  // deleted 1553 Sunday School; it is kept here on purpose, see
+  // calendar-service-dates.php.
+  1683 => ['mcc_announcement', 1640, 'announcement', "Women's Bible Study", 1625, 'its D7 homepage teaser was deleted'],
+  1333 => ['mcc_calendar_event', 1333, 'calendar_event', 'Candlelight Service', 1691, 'replaced in D7 by nid 1645'],
 ];
 
 $storage = \Drupal::entityTypeManager()->getStorage('node');
@@ -53,7 +59,7 @@ $nodes = [];
 foreach (RETIRE as $nid => [$migration, $d7_nid, $bundle, $title, $redirect_to]) {
   $node = $storage->load($nid);
   if (!$node) {
-    print "Aborting: node $nid does not exist here. Has this environment received the 2026-10-24 sync?\n";
+    print "Aborting: node $nid does not exist here. Has this environment received the latest D7 sync?\n";
     exit(1);
   }
   if ($node->bundle() !== $bundle || trim($node->label()) !== $title) {
@@ -99,6 +105,15 @@ foreach ($nodes as $nid => $node) {
 
   // No alias is kept, so every alias the node has is retired.
   mcc_retire_stale_aliases($nid, '', $redirect_to);
+
+  // Redirects already aimed at this node, from its D7 URLs or from a node retired
+  // in its favour earlier, would otherwise land on an unpublished page.
+  foreach (\Drupal::entityTypeManager()->getStorage('redirect')
+    ->loadByProperties(['redirect_redirect__uri' => 'internal:/node/' . $nid]) as $redirect) {
+    $redirect->setRedirect('node/' . $redirect_to);
+    $redirect->save();
+    printf("        %s -> /node/%d\n", $redirect->getSourcePathWithQuery(), $redirect_to);
+  }
 
   $remaining = $database->select('path_alias', 'a')
     ->condition('path', '/node/' . $nid)

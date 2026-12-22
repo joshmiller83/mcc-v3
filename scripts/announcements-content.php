@@ -3,8 +3,8 @@
 /**
  * @file
  * The announcements that came over from D7 with a flyer — five on 2026-10-01,
- * two more on 2026-10-24, one on 2026-11-28: each one's picture cropped out of the flyer, and the
- * flyer's text typed into the body.
+ * two more on 2026-10-24, one on 2026-11-28, one on 2026-12-22: each one's
+ * picture cropped out of the flyer, and the flyer's text typed into the body.
  *
  * Run with:
  *   ddev drush php:script scripts/announcements-content.php
@@ -110,6 +110,14 @@ $announcements = [
     'alt' => 'The Case for Christmas: Evidence for the Identity of Jesus, a four-session Bible study guide by Lee Strobel.',
     'body' => '<p>In <em>The Case for Christmas Bible Study</em>, participants will dig into the true Christmas story to sort out the fact from the fiction and the hype from the holiness. This Bible study will help reflect on the gospel story of the birth of Jesus in a focused and group-oriented way that will change the way that the season is viewed.</p>'
       . '<p><strong>Women\'s Bible Study meets Wednesdays at 6:45 for prayer and concerns. The lesson starts at 7 PM.</strong> Led by Kerry Dull.</p>',
+  ],
+  // 2026-12-22 sync.
+  1643 => [
+    'slug' => 'christmas-eve-candlelight',
+    'title' => 'Christmas Eve Candlelight Service',
+    'media_name' => 'Announcement — Christmas Eve Candlelight Service',
+    'alt' => 'Communion and Candlelight, Christmas Eve: a Christmas tree, a communion cup and a candle.',
+    'body' => '<p>Join us for our Christmas Eve candlelight &amp; communion service on Thursday, December 24 at 7 PM to celebrate the birth of Jesus Christ.</p>',
   ],
 ];
 

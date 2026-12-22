@@ -13,6 +13,59 @@ Newest entries at the top. Each entry: what changed, why, and what a re-import w
 
 ---
 
+## 2026-12-22 — D7 re-synced into `db`: Christmas Eve in, Sundays kept and extended through 2027
+
+**Cutoffs.** Last import 2026-11-28 20:10:44 UTC, as logged below. **Next sync's cutoffs: D7
+edits after 2026-12-15 21:58:29 UTC** (the newest change in today's copy; dump completed
+12:53:08), **edits here after the 2026-12-22 import** (read it from `migrate_last_imported`).
+
+**Refresh.** Snapshot `pre-sync-2026-12-22`. Dev, test, live and the local `db` all read 1017
+nodes, newest 1687, last change 2026-11-28 20:18:28, with no config drift, so the tip was not
+re-pulled. `mcc-church.live` dumped into `legacy` (1,026 nodes); the 11-28 copy is kept as
+`.ddev/.downloads/legacy-2026-11-28.sql.gz`. Only the four new files were rsynced.
+
+**Import.** `migrate:import --group=mcc`, then `mcc_calendar_event --update
+--idlist=463,1177,1213,1492,1540`. Zero errors. Created: 4 files, 4 image and 4 document media,
+1 announcement (1688 ← D7 1643), 3 calendar events (1689–1691 ← D7 1641, 1644, 1645), 3
+redirects. Updated from D7, none of them edited here: 463 Elders Meeting (now 1 PM, was 6 PM),
+1177 Ministry Heads (dates only, now to 2031-02), 1213 Deacons Meeting (7 PM, was 7:30), 1492
+Worship Team Rehearsal (to 2028-04), 1540 Pearl Harbor Day (to 2035).
+
+**Sundays: this site's version kept, by the user's decision.** On 12-15 the office turned D7's
+1325 from 10:30 church into 9:30 Sunday School, deleted 1553 (the old Sunday School entry), added
+1644 (10:30 church from 2027-01-03) and gave 1523 FaceBookLive every Sunday again. Here 1325 is
+still church, 1553 still Sunday School and 1523 unchanged. `scripts/calendar-service-dates.php`
+(new) adds the missing 2027 Sundays to 1325 (20) and 1553 (47), so both run to 2027-12-26, and
+holds 1690 (D7 1644) unpublished because it would list church twice.
+
+**Christmas Eve, by the user's decision.** D7's 1645 Candle Light Service repeats at 7 PM on the
+24th of every month. The same script makes 1691 repeat every December 24, 2026 through 2030.
+
+**Retired** by `scripts/retire-d7-deleted.php`: 1683 Women's Bible Study teaser (D7 1640 deleted)
+→ 1625, and 1333 Candlelight Service (D7 deleted) → 1691. 1677 used to land on 1683 and now lands
+on 1625. The script also moves every redirect that pointed at a retired node; the old D7 URLs of
+1500, 1554 and 1333 had been landing on unpublished pages.
+
+**1688 Christmas Eve Candlelight Service rebuilt from its flyer** by
+`scripts/announcements-content.php`: 655×562 from (24,20), as
+`mcc_theme/images/announcements/christmas-eve-candlelight.jpg`, media 3973.
+
+**For the office:**
+
+- December 24, 2026 at 7 PM is on the calendar twice, as "Christmas Eve Candlellight Service"
+  (1689, spelled that way in D7) and "Candle Light Service" (1691).
+- 1523 FaceBookLive still has the Sundays 2027-04-18 → 08-15, next to 1325, which already says
+  "(on Facebook Live)".
+
+**Checks.** The 22 months that gained an event, plus 2027-01: every print sheet is one page with
+nothing clipped. Front page: four cards, passes at both widths.
+
+**What a re-import does to this.** A plain `--group=mcc` import changes nothing. `--update` of
+1325, 1523, 1644 or 1645 takes D7's version back; re-run `scripts/calendar-service-dates.php`
+(it aborts if 1325's title has changed). 1553 no longer exists in D7, so no import can reach it.
+
+---
+
 ## 2026-11-28 — D7 re-synced into `db`: four calendar items, one teaser in, three teasers retired
 
 **Cutoffs.** Read from `db`: the last import was the 10-24 one. **Next sync's cutoffs: D7 edits
